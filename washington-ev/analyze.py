@@ -1,12 +1,22 @@
-"""Analyze Washington's current EV registry snapshot (Python standard library)."""
+"""Analyze a dated Washington EV registry snapshot (Python standard library)."""
 import csv
+import json
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "data" / "ev_population.csv"
 if not path.exists():
     raise SystemExit("Download the source CSV from https://data.wa.gov/d/f6w7-q2d2 into data/ev_population.csv")
+if len(sys.argv) > 3:
+    raise SystemExit("Usage: python analyze.py [csv_path] [snapshot_date YYYY-MM-DD]")
+snapshot_date = None
+if len(sys.argv) == 3:
+    try:
+        snapshot_date = date.fromisoformat(sys.argv[2]).isoformat()
+    except ValueError as error:
+        raise SystemExit("snapshot_date must use YYYY-MM-DD") from error
 
 all_rows = 0
 wa_rows = 0
@@ -59,6 +69,37 @@ print("Vehicle types:", types.most_common())
 print("Top counties:", counties.most_common(10))
 print("Top makes:", makes.most_common(10))
 print("Model years 2023-2027:", [(y, years[str(y)]) for y in range(2023, 2028)])
-print("BEV share:", round(100 * types["Battery Electric Vehicle (BEV)"] / wa_rows, 2), "%")
-print("Top-three county share:", round(100 * sum(n for _, n in counties.most_common(3)) / wa_rows, 2), "%")
+bev_count = types["Battery Electric Vehicle (BEV)"]
+phev_count = types["Plug-in Hybrid Electric Vehicle (PHEV)"]
+top_three_counties = [
+    {"county": county, "registered_evs": count}
+    for county, count in counties.most_common(3)
+]
+top_three_count = sum(item["registered_evs"] for item in top_three_counties)
+print("BEV share:", round(100 * bev_count / wa_rows, 2), "%")
+print("Top-three county share:", round(100 * top_three_count / wa_rows, 2), "%")
 print("Top-five county share:", round(100 * sum(n for _, n in counties.most_common(5)) / wa_rows, 2), "%")
+
+summary = {
+    "source": "Washington State Department of Licensing Electric Vehicle Population Data",
+    "snapshot_date": snapshot_date,
+    "source_rows": all_rows,
+    "washington_rows": wa_rows,
+    "unique_vehicle_ids": len(ids),
+    "battery_electric_vehicles": bev_count,
+    "plug_in_hybrid_vehicles": phev_count,
+    "battery_electric_share_pct": round(100 * bev_count / wa_rows, 2),
+    "top_three_counties": top_three_counties,
+    "top_three_county_share_pct": round(100 * top_three_count / wa_rows, 2),
+    "quality": {
+        "out_of_state_rows_excluded": all_rows - wa_rows,
+        "missing_vehicle_ids": missing_ids,
+        "repeated_vehicle_id_rows": repeated_id_rows,
+        "missing_counties": missing_counties,
+        "missing_vehicle_types": missing_vehicle_types,
+    },
+}
+(Path(__file__).parent / "summary.json").write_text(
+    json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+)
+print("Wrote summary.json")

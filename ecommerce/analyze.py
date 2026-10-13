@@ -20,6 +20,19 @@ if len(rows) != 12330:
     raise SystemExit(f"Expected 12,330 sessions, found {len(rows)}")
 if not all(row["Revenue"] in ("TRUE", "FALSE") for row in rows):
     raise SystemExit("Revenue must contain only TRUE or FALSE")
+allowed_visitors = {"New_Visitor", "Returning_Visitor", "Other"}
+if not all(row["VisitorType"] in allowed_visitors for row in rows):
+    raise SystemExit("VisitorType contains a value outside the documented categories")
+if not all(row["Weekend"] in ("TRUE", "FALSE") for row in rows):
+    raise SystemExit("Weekend must contain only TRUE or FALSE")
+for row_number, row in enumerate(rows, start=2):
+    try:
+        product_pages = int(row["ProductRelated"])
+        traffic_type = int(row["TrafficType"])
+    except ValueError as error:
+        raise SystemExit(f"ProductRelated and TrafficType must be integers (CSV row {row_number})") from error
+    if product_pages < 0 or traffic_type < 1:
+        raise SystemExit(f"ProductRelated must be nonnegative and TrafficType positive (CSV row {row_number})")
 blank_fields = sum(not value for row in rows for value in row.values())
 if blank_fields:
     raise SystemExit(f"Input CSV has {blank_fields} blank fields")

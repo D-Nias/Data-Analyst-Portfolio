@@ -12,43 +12,43 @@ ORDER BY cohort_month;
 -- Cohort-matured operational scorecard by enrollment channel.
 -- The cutoff prevents recent members from being counted as failures before
 -- they have had the full follow-up window to complete the measure.
-WITH event_dates AS (
-    SELECT member_id,
-           MIN(CASE WHEN event_type = 'coach_contact_completed' THEN event_date END) AS first_contact_date,
-           MIN(CASE WHEN event_type = 'day30_checkin_completed' THEN event_date END) AS day30_date,
-           MIN(CASE WHEN event_type = 'day60_activity_observed' THEN event_date END) AS day60_date
-    FROM events
-    GROUP BY member_id
-), member_dates AS (
+WITH member_flags AS (
     SELECT m.member_id,
            m.channel,
            m.enrollment_date,
-           julianday(e.first_contact_date) - julianday(m.enrollment_date) AS contact_day,
-           julianday(e.day30_date) - julianday(m.enrollment_date) AS day30_offset,
-           julianday(e.day60_date) - julianday(m.enrollment_date) AS day60_offset
+           MAX(CASE WHEN e.event_type = 'coach_contact_completed'
+                          AND julianday(e.event_date) - julianday(m.enrollment_date) BETWEEN 0 AND 7
+                    THEN 1 ELSE 0 END) AS activation_completed,
+           MAX(CASE WHEN e.event_type = 'day30_checkin_completed'
+                          AND julianday(e.event_date) - julianday(m.enrollment_date) BETWEEN 28 AND 37
+                    THEN 1 ELSE 0 END) AS day30_completed,
+           MAX(CASE WHEN e.event_type = 'day60_activity_observed'
+                          AND julianday(e.event_date) - julianday(m.enrollment_date) BETWEEN 60 AND 74
+                    THEN 1 ELSE 0 END) AS day60_completed
     FROM members AS m
-    LEFT JOIN event_dates AS e ON e.member_id = m.member_id
+    LEFT JOIN events AS e ON e.member_id = m.member_id
+    GROUP BY m.member_id, m.channel, m.enrollment_date
 )
 SELECT channel,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-7 days') THEN 1 ELSE 0 END) AS activation_eligible,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-7 days')
-                 AND contact_day BETWEEN 0 AND 7 THEN 1 ELSE 0 END) AS activation_completed,
+                 AND activation_completed = 1 THEN 1 ELSE 0 END) AS activation_completed,
        ROUND(100.0 * SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-7 days')
-                 AND contact_day BETWEEN 0 AND 7 THEN 1 ELSE 0 END)
+                 AND activation_completed = 1 THEN 1 ELSE 0 END)
              / NULLIF(SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-7 days') THEN 1 ELSE 0 END), 0), 1) AS activation_rate_pct,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-37 days') THEN 1 ELSE 0 END) AS day30_eligible,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-37 days')
-                 AND day30_offset BETWEEN 28 AND 37 THEN 1 ELSE 0 END) AS day30_completed,
+                 AND day30_completed = 1 THEN 1 ELSE 0 END) AS day30_completed,
        ROUND(100.0 * SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-37 days')
-                 AND day30_offset BETWEEN 28 AND 37 THEN 1 ELSE 0 END)
+                 AND day30_completed = 1 THEN 1 ELSE 0 END)
              / NULLIF(SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-37 days') THEN 1 ELSE 0 END), 0), 1) AS day30_rate_pct,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-74 days') THEN 1 ELSE 0 END) AS day60_eligible,
        SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-74 days')
-                 AND day60_offset BETWEEN 60 AND 74 THEN 1 ELSE 0 END) AS day60_completed,
+                 AND day60_completed = 1 THEN 1 ELSE 0 END) AS day60_completed,
        ROUND(100.0 * SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-74 days')
-                 AND day60_offset BETWEEN 60 AND 74 THEN 1 ELSE 0 END)
+                 AND day60_completed = 1 THEN 1 ELSE 0 END)
              / NULLIF(SUM(CASE WHEN date(enrollment_date) <= date('2026-09-30', '-74 days') THEN 1 ELSE 0 END), 0), 1) AS day60_rate_pct
-FROM member_dates
+FROM member_flags
 GROUP BY channel
 ORDER BY channel;
 

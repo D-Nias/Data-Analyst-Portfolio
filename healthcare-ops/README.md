@@ -1,5 +1,7 @@
 # Digital care operations scorecard
 
+[Portfolio update history](../PROJECT_UPDATES.md)
+
 ![Simulated care operations scorecard showing cohort size, follow-up rates, and monthly enrollment](scorecard.svg)
 
 > **SYNTHETIC DATA.** Every member and event in this case study is fictional and generated for portfolio practice. It is not Calibrate data, patient data, or evidence about any real care program.
@@ -31,7 +33,7 @@ In this generated run, 7-day first contact is **61.4% (442/720)**, the day-30 ch
 
 ## Role-relevant skills shown
 
-- SQL aggregation by month and channel, with explicit event windows and eligible-cohort denominators.
+- SQL aggregation by month and channel, with explicit event windows, eligible-cohort denominators, and member-level flags that count any qualifying event even if a separate out-of-window event exists.
 - Excel scorecard with a formula-driven member build, editable source tabs, channel comparisons, and monthly enrollment chart. [Open the workbook](outputs/01a0e95f-1c5a-7e80-94bb-cdfd7e7facc1/member-care-scorecard.xlsx).
 - Repeatable KPI definitions, source-to-output traceability, and quality checks for duplicate keys, missing fields, orphan events, and impossible dates.
 - An operations-facing explanation of how to interpret the scorecard and when to investigate a gap.

@@ -1,5 +1,7 @@
 # E-commerce purchase behavior
 
+[Portfolio update history](../PROJECT_UPDATES.md)
+
 ![Purchase-rate comparisons by visitor type and product-page browsing depth](chart.svg)
 
 ## Executive brief
@@ -59,7 +61,7 @@ python analyze.py
 python build_charts.py
 ```
 
-`analyze.py` validates the expected columns, purchase flag, row count, and blank fields, then calculates the KPI tables and writes [`summary.json`](summary.json). It stops if session or purchase totals fail to reconcile across visitor and product-page groups. Its common-month comparison weights only pooled New and Returning sessions, excluding the small Other group. `build_charts.py` reads the summary and regenerates `chart.svg`, `visitor-weekend.svg`, and `visitor-traffic.svg`, so the visual figures come from the CSV calculations rather than separate chart constants. Both scripts use only the Python standard library. `queries.sql` provides equivalent core checks for SQLite after importing the CSV as `sessions` and mapping Boolean values to 0/1. The standalone [case-study page](index.html) offers a visual narrative, and [`summary.json`](summary.json) exposes the computed figures behind it.
+`analyze.py` validates the expected columns, purchase flag, row count, blank fields, visitor categories, Boolean weekend values, and nonnegative page counts before calculating the KPI tables and writing [`summary.json`](summary.json). It stops if session or purchase totals fail to reconcile across visitor and product-page groups. Its common-month comparison weights only pooled New and Returning sessions, excluding the small Other group. `build_charts.py` reads the summary and regenerates `chart.svg`, `visitor-weekend.svg`, and `visitor-traffic.svg`, so the visual figures come from the CSV calculations rather than separate chart constants. Both scripts use only the Python standard library. `queries.sql` provides equivalent core checks for SQLite after importing the CSV as `sessions` and mapping Boolean values to 0/1. The standalone [case-study page](index.html) offers a visual narrative, and [`summary.json`](summary.json) exposes the computed figures behind it.
 
 The root-level `build_charts.py` handles the Washington EV and NYC 311 summary visuals. It no longer writes over the e-commerce charts.
 
@@ -69,5 +71,6 @@ The root-level `build_charts.py` handles the Washington EV and NYC 311 summary v
 - Checked whether the new-versus-returning visitor gap was driven by the dataset's month mix; the gap remained similar across the nine months with enough new-visitor sessions.
 - Split weekend patterns by visitor type. The directions differ, so the recommended next step now calls for a segment-specific test instead of a single broad change.
 - Checked visitor purchase rates across traffic categories. A common-mix comparison narrowed the gap from 10.98 to 8.25 points and exposed one category with a reversed pattern, so the recommendation now treats channel mix as a plausible partial explanation.
+- Added explicit checks for visitor categories, weekend flags, traffic codes, and product-page counts so unexpected source values fail before they can silently alter segment results.
 
 **Source credit:** Sakar, C. & Kastro, Y. (2018), *Online Shoppers Purchasing Intention Dataset*, UCI Machine Learning Repository, DOI [10.24432/C5F88Q](https://doi.org/10.24432/C5F88Q), CC BY 4.0. This is a public-data practice analysis, not client or employer work.

@@ -1,5 +1,7 @@
 # Washington electric vehicle registry snapshot
 
+[Portfolio update history](../PROJECT_UPDATES.md)
+
 ![Bar charts showing battery-electric share and Washington counties with the most registered EVs](chart.svg)
 
 ## Executive brief
@@ -24,7 +26,7 @@ I would first verify that the vehicle and charger snapshots align in time and ge
 
 ## Analysis design
 
-The [Washington State Department of Licensing EV population file](https://data.wa.gov/d/f6w7-q2d2) is a **current registration snapshot**. The September 28, 2026 download has **299,705** records, of which **298,916** have `State = WA`. The Washington subset has **298,916 distinct DOL vehicle IDs**, so the count uses one row per recorded vehicle ID.
+The [Washington State Department of Licensing EV population file](https://data.wa.gov/d/f6w7-q2d2) is a **dated registration snapshot**. The September 28, 2026 download has **299,705** records, of which **298,916** have `State = WA`. The Washington subset has **298,916 distinct DOL vehicle IDs**, so the count uses one row per recorded vehicle ID.
 
 | County | Registered EVs | Share of WA EVs | Battery-electric share within county |
 | --- | ---: | ---: | ---: |
@@ -45,6 +47,6 @@ Statewide, **241,125** vehicles are battery electric and **57,791** are plug-in 
 
 ## Reproduce
 
-The full CSV is about 82 MB and is excluded from the repository. Download it from the [data portal](https://data.wa.gov/d/f6w7-q2d2), save it as `data/ev_population.csv`, and run `python analyze.py`. The script uses only Python's standard library. You can also pass an alternate CSV path as its first argument. `queries.sql` shows equivalent registry checks in SQLite. The [case-study page](index.html) gives a quick visual summary.
+The full CSV is about 82 MB and is excluded from the repository. Download it from the [data portal](https://data.wa.gov/d/f6w7-q2d2), save it as `data/ev_population.csv`, and run `python analyze.py data/ev_population.csv YYYY-MM-DD`, replacing the date with the source download date. The script uses only Python's standard library and writes [`summary.json`](summary.json), including the date, counts, shares, and quality checks. To regenerate `chart.svg` from that summary, run `python ../build_charts.py` from this folder. The checked-in summary and chart describe the September 28, 2026 snapshot; the raw source file is not included, so the original snapshot cannot be recalculated here. Quality-check counts unavailable from the omitted raw extract are left blank in the checked-in summary and are populated when the analyzer runs. You can also pass an alternate CSV path as the first argument. `queries.sql` shows equivalent registry checks in SQLite. The [case-study page](index.html) gives a quick visual summary.
 
 **Source:** Washington State Department of Licensing, *Electric Vehicle Population Data*, accessed September 28, 2026, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This is a public-data practice analysis, not client or employer work.

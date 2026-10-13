@@ -1,0 +1,32 @@
+{
+  "source": "Washington State Department of Licensing Electric Vehicle Population Data",
+  "snapshot_date": "2026-09-28",
+  "source_rows": 299705,
+  "washington_rows": 298916,
+  "unique_vehicle_ids": 298916,
+  "battery_electric_vehicles": 241125,
+  "plug_in_hybrid_vehicles": 57791,
+  "battery_electric_share_pct": 80.67,
+  "top_three_counties": [
+    {
+      "county": "King",
+      "registered_evs": 144257
+    },
+    {
+      "county": "Snohomish",
+      "registered_evs": 37818
+    },
+    {
+      "county": "Pierce",
+      "registered_evs": 25042
+    }
+  ],
+  "top_three_county_share_pct": 69.29,
+  "quality": {
+    "out_of_state_rows_excluded": 789,
+    "missing_vehicle_ids": null,
+    "repeated_vehicle_id_rows": null,
+    "missing_counties": null,
+    "missing_vehicle_types": null
+  }
+}

@@ -27,6 +27,23 @@ if not records:
 if path == DEFAULT_PATH and len(records) != 80941:
     raise SystemExit(f"Expected 80,941 records in the included cohort extract, found {len(records)}")
 
+cohort_start = datetime.fromisoformat("2026-06-01T00:00:00")
+cohort_end = datetime.fromisoformat("2026-06-08T00:00:00")
+outside_cohort = 0
+invalid_created_dates = 0
+for row in records:
+    try:
+        created = datetime.fromisoformat(row["created_date"])
+    except (TypeError, ValueError):
+        invalid_created_dates += 1
+        continue
+    outside_cohort += not (cohort_start.date() <= created.date() < cohort_end.date())
+if invalid_created_dates or outside_cohort:
+    raise SystemExit(
+        f"Cohort check failed: invalid creation dates={invalid_created_dates}, "
+        f"rows outside June 1–7, 2026={outside_cohort}"
+    )
+
 keys = [row["unique_key"].strip() for row in records]
 missing_keys = sum(not key for key in keys)
 duplicate_keys = len([key for key in keys if key]) - len({key for key in keys if key})

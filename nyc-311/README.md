@@ -1,5 +1,7 @@
 # NYC 311 service-request operations
 
+[Portfolio update history](../PROJECT_UPDATES.md)
+
 ![Bar charts showing the highest-volume request types and median recorded closure times](chart.svg)
 
 ## Executive brief
@@ -46,6 +48,7 @@ There were **92** requests without a close date and **one** negative duration, w
 - `closed_date` is an administrative system event. It is not proof of physical repair or resident satisfaction.
 - Open requests are missing from the duration percentiles. This can make slower categories look faster, so coverage appears beside duration.
 - The seven-column full-cohort extract omits `descriptor`; the separately linked filtered file contains only pothole records and the fields needed for closure-time analysis. It excludes address and precise-location fields.
+- The analyzer verifies that every input record falls inside the stated June 1–7 creation-date cohort and stops on missing or invalid creation timestamps. This guards against accidentally comparing a broader extract with the documented weekly snapshot.
 - This is one week, not an annual average. NYC updates the source daily, and fields can change after extraction.
 - Borough comparisons require controlling for complaint mix and agency workflow before drawing performance conclusions.
 
@@ -59,7 +62,7 @@ python analyze.py data/potholes_2026_06_01_to_07_retrieved_2026_10_07.csv
 python build_charts.py
 ```
 
-The first analysis writes [`summary.json`](summary.json) from the included seven-column full-cohort extract. The second writes [`pothole_summary.json`](pothole_summary.json) from the descriptor-specific filtered extract. The chart builder reads those summaries to regenerate `chart.svg` and `potholes.svg`. `queries.sql` provides SQLite checks. The filtered file omits addresses and precise-location fields. NYC Open Data documents [Problem Detail (`descriptor`)](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data). The filtered records were retrieved using this creation-date and descriptor filter:
+The analyzer first verifies the creation-date window and unique request keys. The first run writes [`summary.json`](summary.json) from the included seven-column full-cohort extract. The second writes [`pothole_summary.json`](pothole_summary.json) from the descriptor-specific filtered extract. The chart builder reads those summaries to regenerate `chart.svg` and `potholes.svg`. `queries.sql` provides SQLite checks. The filtered file omits addresses and precise-location fields. NYC Open Data documents [Problem Detail (`descriptor`)](https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9/about_data). The filtered records were retrieved using this creation-date and descriptor filter:
 
 ```text
 created_date >= '2026-06-01T00:00:00'

@@ -3,6 +3,7 @@
 The e-commerce and NYC 311 SVGs are generated from those projects' analyzed
 data; see their READMEs for their analysis-to-visualization workflows.
 """
+import json
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -39,8 +40,16 @@ def chart(path, title, subtitle, sections, footnote, accent):
     path.write_text('\n'.join(parts), encoding='utf-8')
 
 
+ev = json.loads((ROOT/'washington-ev'/'summary.json').read_text(encoding='utf-8'))
+ev_total = ev['washington_rows']
+ev_types = [
+    ('Battery electric', ev['battery_electric_vehicles'], f"{ev['battery_electric_share_pct']:.2f}%"),
+    ('Plug-in hybrid', ev['plug_in_hybrid_vehicles'], f"{100 - ev['battery_electric_share_pct']:.2f}%"),
+]
+county_rows = ev['top_three_counties']
+snapshot_label = ev.get('snapshot_date') or 'download date not supplied'
 chart(ROOT/'washington-ev'/'chart.svg',
-      'Washington EV registry snapshot', '298,916 Washington records · September 2026 download',
-      [('Vehicle type mix', [('Battery electric', 80.67, '80.67%'), ('Plug-in hybrid', 19.33, '19.33%')], 'Share of Washington-registered EVs', 155, 100),
-       ('Counties with the most registered EVs', [('King', 144257, '144,257'), ('Snohomish', 37818, '37,818'), ('Pierce', 25042, '25,042')], 'Raw counts; these are not county adoption rates', 420, 150000)],
+      'Washington EV registry snapshot', f"{ev_total:,} Washington records · {snapshot_label}",
+      [('Vehicle type mix', [(label, 100 * count / ev_total, display) for label, count, display in ev_types], 'Share of Washington-registered EVs', 155, 100),
+       ('Counties with the most registered EVs', [(item['county'], item['registered_evs'], f"{item['registered_evs']:,}") for item in county_rows], 'Raw counts; these are not county adoption rates', 420, max(item['registered_evs'] for item in county_rows))],
       'Source: Washington State Department of Licensing', '#16876a')
