@@ -18,3 +18,9 @@ Each project page opens with a chart and an executive brief, then explains the K
 The e-commerce and NYC 311 projects calculate KPIs from their included data and regenerate visuals from computed summaries. The Washington EV analyzer writes `summary.json`, and root-level `build_charts.py` renders its chart from that summary. The healthcare-operations project generates its own fictional dataset and scorecard; its `analyze.py` reproduces the calculations, with SQL checks using the same member-level event-window rules.
 
 These are practice analyses, not client or employer work. Public-data sources and licenses are credited in their respective READMEs; the healthcare-operations dataset is synthetic and clearly labeled. The Washington source CSV is omitted because it is about 82 MB; its download instructions are included. No personal contact information is stored here.
+
+## Portfolio readiness additions
+
+- [NYC 311 Power BI build kit](nyc-311/power-bi/README.md) — Power Query model, DAX measures, and report assembly steps. A native `.pbix` has not been saved.
+- [Advanced e-commerce SQL](ecommerce/advanced_queries.sql) — window functions for source ranking and month-over-month visitor analysis.
+- [Interview prep](INTERVIEW_PREP.md) — concise project narratives, technical questions, and honest limitations.
