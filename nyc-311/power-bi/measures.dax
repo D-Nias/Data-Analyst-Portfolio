@@ -1,0 +1,9 @@
+Request Count = COUNTROWS(Requests)
+Closed With Date = COUNTROWS(FILTER(Requests, NOT ISBLANK(Requests[closed_date])))
+Close Date Coverage = DIVIDE([Closed With Date], [Request Count])
+Valid Closed Count = COUNTROWS(FILTER(Requests, NOT ISBLANK(Requests[valid_closure_hours])))
+Invalid Duration Count = COUNTROWS(FILTER(Requests, NOT ISBLANK(Requests[closure_hours]) && Requests[closure_hours] < 0))
+Open Without Date = [Request Count] - [Closed With Date]
+Median Closure Hours = MEDIAN(Requests[valid_closure_hours])
+P90 Closure Hours = PERCENTILEX.INC(FILTER(Requests, NOT ISBLANK(Requests[valid_closure_hours])), Requests[valid_closure_hours], 0.9)
+Request Share = DIVIDE([Request Count], CALCULATE([Request Count], ALLSELECTED(Requests[complaint_type])))
