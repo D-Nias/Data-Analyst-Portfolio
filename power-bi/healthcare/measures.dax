@@ -1,0 +1,50 @@
+// Add each measure separately to Members. Relationship: Members[member_id] 1 -> * Events[member_id], single direction.
+Enrolled Members = COUNTROWS(Members)
+
+Activation Eligible = 
+COUNTROWS(FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 7)) + 0
+
+Activation Completed =
+SUMX(
+    FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 7),
+    VAR StartDate = Members[enrollment_date]
+    VAR Hits = COUNTROWS(FILTER(RELATEDTABLE(Events),
+        Events[event_type] = "coach_contact_completed" &&
+        Events[event_date] >= StartDate + 0 &&
+        Events[event_date] <= StartDate + 7))
+    RETURN IF(Hits > 0, 1, 0)
+) + 0
+
+Activation Rate = DIVIDE([Activation Completed], [Activation Eligible])
+
+Day 30 Eligible = 
+COUNTROWS(FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 37)) + 0
+
+Day 30 Completed =
+SUMX(
+    FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 37),
+    VAR StartDate = Members[enrollment_date]
+    VAR Hits = COUNTROWS(FILTER(RELATEDTABLE(Events),
+        Events[event_type] = "day30_checkin_completed" &&
+        Events[event_date] >= StartDate + 28 &&
+        Events[event_date] <= StartDate + 37))
+    RETURN IF(Hits > 0, 1, 0)
+) + 0
+
+Day 30 Rate = DIVIDE([Day 30 Completed], [Day 30 Eligible])
+
+Day 60 Eligible = 
+COUNTROWS(FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 74)) + 0
+
+Day 60 Completed =
+SUMX(
+    FILTER(Members, Members[enrollment_date] <= DATE(2026,9,30) - 74),
+    VAR StartDate = Members[enrollment_date]
+    VAR Hits = COUNTROWS(FILTER(RELATEDTABLE(Events),
+        Events[event_type] = "day60_activity_observed" &&
+        Events[event_date] >= StartDate + 60 &&
+        Events[event_date] <= StartDate + 74))
+    RETURN IF(Hits > 0, 1, 0)
+) + 0
+
+Day 60 Rate = DIVIDE([Day 60 Completed], [Day 60 Eligible])
