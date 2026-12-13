@@ -11,6 +11,10 @@ Four portfolio case studies focused on business decisions, reproducible calculat
 | [NYC 311 service operations](nyc-311/README.md) | Which request types drive workload and long closure tails? | Illegal Parking led volume at 13,694 requests; long-cycle categories show much higher medians and 90th percentiles. |
 | [Digital care operations scorecard](healthcare-ops/README.md) | Are onboarding and early member touchpoints happening on time? | Demonstrates mature-cohort KPI reporting, channel segmentation, SQL, and data-quality checks using synthetic data. |
 
+## Power BI report development
+
+[Power BI source components and report specifications](power-bi/README.md) extend the healthcare and e-commerce case studies with Power Query M, DAX measures, a report theme, visual layouts, and KPI reconciliation targets. Desktop validation and finished PBIX reports are pending.
+
 ## How to read these projects
 
 Each project page opens with a chart and an executive brief, then explains the KPI definitions, checks, recommendation, limitations, and reproduction steps. Python analyses use only the standard library; SQL examples show the core grouping and validation logic. Standalone HTML pages provide a presentation view.
