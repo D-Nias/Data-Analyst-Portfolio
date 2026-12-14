@@ -1,28 +1,38 @@
-# David L Nias — Data Analytics Portfolio
+# David L Nias | Data Analyst Portfolio
 
-Four portfolio case studies focused on business decisions, reproducible calculations, data quality, and clear limits on what the evidence can support. Three use public datasets; one uses clearly labeled synthetic data to demonstrate a healthcare operations scorecard.
+**Business intelligence · SQL · Python · Excel · Power BI development**
 
-[See the dated project update log](PROJECT_UPDATES.md) for completed iterations across all four case studies.
+I focus on turning operational and commercial data into clear, defensible decisions: defining the right KPI, checking source quality, explaining what the numbers mean, and identifying the next action. My professional background spans healthcare operations, logistics supervision, sales, and software entrepreneurship.
 
-| Project | Decision question | Key result |
-| --- | --- | --- |
-| [E-commerce purchase behavior](ecommerce/README.md) | Where should a commerce team investigate purchase-rate improvement? | New visitors purchased at 24.91% versus 13.93% for returning visitors; the difference narrows to 8.25 points after a common traffic-mix check. |
-| [Washington EV registry](washington-ev/README.md) | Which markets warrant deeper charging-demand research? | King, Snohomish, and Pierce hold 69.29% of Washington's registered EVs in the snapshot. |
-| [NYC 311 service operations](nyc-311/README.md) | Which request types drive workload and long closure tails? | Illegal Parking led volume at 13,694 requests; long-cycle categories show much higher medians and 90th percentiles. |
-| [Digital care operations scorecard](healthcare-ops/README.md) | Are onboarding and early member touchpoints happening on time? | Demonstrates mature-cohort KPI reporting, channel segmentation, SQL, and data-quality checks using synthetic data. |
+## Start here
 
-## Power BI report development
+| Case study | Business question | Evidence and deliverables |
+|---|---|---|
+| [Healthcare operations](healthcare-ops/README.md) | Are members receiving timely follow-up? | 720 fictional members; cohort-based KPI model, SQL, Python, [Excel scorecard](healthcare-ops/outputs/01a0e95f-1c5a-7e80-94bb-cdfd7e7facc1/member-care-scorecard.xlsx), [BI preview](power-bi/healthcare/dashboard-preview.svg) |
+| [E-commerce conversion](ecommerce/README.md) | Where should a commerce team investigate conversion friction? | 12,330 sessions; 10.98 pp raw visitor gap, 8.25 pp after traffic-mix standardization; SQL, Python, [BI preview](power-bi/ecommerce/dashboard-preview.svg) |
+| [NYC 311 operations](nyc-311/README.md) | Where do workload and closure-time tails warrant investigation? | 80,941 requests; volume, closure coverage, median and P90 analysis; SQL and Python |
+| [Washington EV registry](washington-ev/README.md) | Which markets merit further charging-demand research? | 298,916 Washington EV registrations; county concentration and market-screening framework; SQL and Python |
 
-[Power BI source components and report specifications](power-bi/README.md) extend the healthcare and e-commerce case studies with Power Query M, DAX measures, a report theme, visual layouts, and KPI reconciliation targets. Two data-backed dashboard previews are available below; native Desktop validation and PBIX reports are pending.
+## Featured analytics dashboards
 
 [![Healthcare dashboard preview](power-bi/healthcare/dashboard-preview.svg)](power-bi/README.md#healthcare-operations--member-engagement-scorecard)
 
 [![E-commerce dashboard preview](power-bi/ecommerce/dashboard-preview.svg)](power-bi/README.md#e-commerce--purchase-behavior)
 
-## How to read these projects
+[Power BI implementation kit](power-bi/README.md) — Power Query M, DAX, model relationships, report theme and reconciliation targets. The visuals are static, data-backed previews, not native Power BI screenshots; Desktop validation and PBIX files remain pending.
 
-Each project page opens with a chart and an executive brief, then explains the KPI definitions, checks, recommendation, limitations, and reproduction steps. Python analyses use only the standard library; SQL examples show the core grouping and validation logic. Standalone HTML pages provide a presentation view.
+## Technical evidence
 
-The e-commerce and NYC 311 projects calculate KPIs from their included data and regenerate visuals from computed summaries. The Washington EV analyzer writes `summary.json`, and root-level `build_charts.py` renders its chart from that summary. The healthcare-operations project generates its own fictional dataset and scorecard; its `analyze.py` reproduces the calculations, with SQL checks using the same member-level event-window rules.
+| Competency | Inspect the work |
+|---|---|
+| SQL: joins, CTEs, conditional aggregation | [Healthcare queries](healthcare-ops/queries.sql) |
+| Python: cleaning, segmentation and reproducible KPIs | [E-commerce analyzer](ecommerce/analyze.py) |
+| Excel: formula-driven reporting | [Member scorecard workbook](healthcare-ops/outputs/01a0e95f-1c5a-7e80-94bb-cdfd7e7facc1/member-care-scorecard.xlsx) |
+| BI: measures, transformations and filter context | [DAX](power-bi/healthcare/measures.dax) · [Power Query](power-bi/healthcare/Members.pq) |
+| Data quality and analytical judgment | [NYC closure coverage and limitations](nyc-311/README.md#quality-and-interpretation-checks) |
 
-These are practice analyses, not client or employer work. Public-data sources and licenses are credited in their respective READMEs; the healthcare-operations dataset is synthetic and clearly labeled. The Washington source CSV is omitted because it is about 82 MB; its download instructions are included. No personal contact information is stored here.
+## Reproducibility and scope
+
+Each case study includes its source, KPI definitions, limitations and reproduction instructions. Three projects use public datasets; healthcare uses explicitly synthetic data. These are independent practice analyses, not client or employer engagements. The original Washington CSV is omitted due to its size; its saved summary is included, but the original snapshot cannot be independently recalculated from this repository alone.
+
+[Project update history](PROJECT_UPDATES.md)
