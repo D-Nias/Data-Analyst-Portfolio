@@ -21,6 +21,8 @@ I focus on turning operational and commercial data into clear, defensible decisi
 
 [Power BI implementation kit](power-bi/README.md) — Power Query M, DAX, model relationships, report theme and reconciliation targets. The visuals are static, data-backed previews, not native Power BI screenshots; Desktop validation and PBIX files remain pending.
 
+[Stakeholder decision briefs](power-bi/decision-briefs.md) · [KPI validation script](power-bi/validate_kpis.py)
+
 ## Technical evidence
 
 | Competency | Inspect the work |
