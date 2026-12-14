@@ -42,6 +42,10 @@ Source: [UCI dataset case study](../ecommerce/README.md). Revenue is a Boolean p
 
 Reconcile against [Python summary](../ecommerce/summary.json): 12,330 sessions, 1,908 purchases, 15.47% overall; new 24.91%, returning 13.93%, unadjusted gap 10.98 percentage points. Gap compares visitor groups regardless of visitor-type selection, while respecting other filters. The adjusted traffic-mix gap in the original case study is not implemented here. Retain identical feature rows because no session identifier establishes duplication. Associations are descriptive, not causal.
 
+## Stakeholder handoff and quality checks
+
+[Decision briefs](decision-briefs.md) connect the metrics to proposed operational actions and experiments. Run `python power-bi/validate_kpis.py` from the repository root to check committed summary totals and rates. This is a summary consistency check, not a Power BI execution test.
+
 ## Validation status
 
 Expected values above are from the existing reproducible analyses. Power BI refresh, measure evaluation, visual interactions, and PBIX export have not been executed. Before publication, validate each in Desktop, capture screenshots, and add the completed report files. 
