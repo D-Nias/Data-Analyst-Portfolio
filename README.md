@@ -13,7 +13,11 @@ Four portfolio case studies focused on business decisions, reproducible calculat
 
 ## Power BI report development
 
-[Power BI source components and report specifications](power-bi/README.md) extend the healthcare and e-commerce case studies with Power Query M, DAX measures, a report theme, visual layouts, and KPI reconciliation targets. Desktop validation and finished PBIX reports are pending.
+[Power BI source components and report specifications](power-bi/README.md) extend the healthcare and e-commerce case studies with Power Query M, DAX measures, a report theme, visual layouts, and KPI reconciliation targets. Two data-backed dashboard previews are available below; native Desktop validation and PBIX reports are pending.
+
+[![Healthcare dashboard preview](power-bi/healthcare/dashboard-preview.svg)](power-bi/README.md#healthcare-operations--member-engagement-scorecard)
+
+[![E-commerce dashboard preview](power-bi/ecommerce/dashboard-preview.svg)](power-bi/README.md#e-commerce--purchase-behavior)
 
 ## How to read these projects
 
