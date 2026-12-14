@@ -1,6 +1,6 @@
 # Power BI report development | Portfolio extension
 
-This folder contains Power Query M, DAX, and a reusable report theme for two existing case studies. These are source components and report specifications, not finished PBIX files. Desktop execution and visual validation are pending.
+This folder contains Power Query M, DAX, and a reusable report theme for two existing case studies. These are source components and report specifications, not finished PBIX files. Static dashboard previews below are generated from existing case-study summary data, not Power BI screenshots. Native Desktop execution and validation are pending.
 
 ## Build in Power BI Desktop
 
@@ -11,6 +11,8 @@ This folder contains Power Query M, DAX, and a reusable report theme for two exi
 5. Build the report pages below, reconcile the unfiltered figures, and save the report as a PBIX locally.
 
 ## Healthcare operations — member engagement scorecard
+
+![Healthcare dashboard preview](healthcare/dashboard-preview.svg)
 
 Source: [synthetic healthcare case study](../healthcare-ops/README.md). All data is fictional. Snapshot: September 30, 2026. Each milestone uses its own matured cohort; do not present these rates as a sequential conversion funnel.
 
@@ -25,6 +27,8 @@ Source: [synthetic healthcare case study](../healthcare-ops/README.md). All data
 Reconcile against [Python summary](../healthcare-ops/summary.json): 720 enrolled, activation 442/720 (61.4%), day 30 485/691 (70.2%), day 60 366/576 (63.5%). Direct activation 320/511; Employer day 60 119/173. Test these slicer selections independently and clear filters before checking totals. Zero eligible should yield blank rate.
 
 ## E-commerce — purchase behavior
+
+![E-commerce dashboard preview](ecommerce/dashboard-preview.svg)
 
 Source: [UCI dataset case study](../ecommerce/README.md). Revenue is a Boolean purchase indicator, not a monetary amount.
 
