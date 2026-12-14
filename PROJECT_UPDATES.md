@@ -2,6 +2,11 @@
 
 This log summarizes completed repository revisions. Dates are the Git commit dates; multiple changes on one date represent separate iterations. Each project remains a public-data practice case study or, for healthcare operations, a synthetic-data exercise.
 
+## December 13, 2026
+
+- Added Power Query and DAX source components, report theme, implementation instructions and data-backed SVG dashboard previews for healthcare and e-commerce. Native Power BI execution remains pending.
+- Hiring-manager review: reorganized the homepage around business questions and inspectable deliverables; added a summary consistency checker and stakeholder decision briefs with proposed measurement plans. No realized business impact is claimed.
+
 ## October 13, 2026
 
 - **E-commerce:** Added checks for documented visitor categories, Boolean weekend values, positive traffic codes, and nonnegative product-page counts before segment analysis.
