@@ -1,12 +1,19 @@
 // Add each measure separately to Sessions.
 Sessions Count = COUNTROWS(Sessions)
-Purchasing Sessions = CALCULATE([Sessions Count], KEEPFILTERS(Sessions[Revenue] = TRUE())) + 0
+Purchasing Sessions = CALCULATE([Sessions Count], KEEPFILTERS(Sessions[Purchased] = TRUE())) + 0
 Purchase Rate = DIVIDE([Purchasing Sessions], [Sessions Count])
-New Visitor Rate = CALCULATE([Purchase Rate], REMOVEFILTERS(Sessions[VisitorType]), Sessions[VisitorType] = "New_Visitor")
-Returning Visitor Rate = CALCULATE([Purchase Rate], REMOVEFILTERS(Sessions[VisitorType]), Sessions[VisitorType] = "Returning_Visitor")
-Visitor Gap (pp) = 100 * ([New Visitor Rate] - [Returning Visitor Rate])
+New Visitor Rate = CALCULATE([Purchase Rate], REMOVEFILTERS(Sessions[Visitor Type]), Sessions[Visitor Type] = "New")
+Returning Visitor Rate = CALCULATE([Purchase Rate], REMOVEFILTERS(Sessions[Visitor Type]), Sessions[Visitor Type] = "Returning")
+Visitor Gap (pp) =
+VAR NewRate = [New Visitor Rate]
+VAR ReturningRate = [Returning Visitor Rate]
+RETURN
+    IF(
+        NOT ISBLANK(NewRate) && NOT ISBLANK(ReturningRate),
+        100 * (NewRate - ReturningRate)
+    )
 
 // Calculated column, not measure:
-Product Page Band = SWITCH(TRUE(), Sessions[ProductRelated] <= 5, "0-5", Sessions[ProductRelated] <= 20, "6-20", Sessions[ProductRelated] <= 50, "21-50", Sessions[ProductRelated] <= 100, "51-100", "101+")
+Product Page Band = SWITCH(TRUE(), Sessions[Product Pages] <= 5, "0-5", Sessions[Product Pages] <= 20, "6-20", Sessions[Product Pages] <= 50, "21-50", Sessions[Product Pages] <= 100, "51-100", "101+")
 // Calculated column; sort Product Page Band by this column:
 Product Page Band Order = SWITCH(Sessions[Product Page Band], "0-5", 1, "6-20", 2, "21-50", 3, "51-100", 4, "101+", 5)

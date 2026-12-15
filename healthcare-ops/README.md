@@ -1,16 +1,16 @@
 # Digital care operations scorecard
 
-[Portfolio update history](../PROJECT_UPDATES.md)
+[Open the Power BI report](../power-bi/healthcare/Member-Engagement-Scorecard.pbix) · [Report guide](../power-bi/README.md)
 
 ![Simulated care operations scorecard showing cohort size, follow-up rates, and monthly enrollment](scorecard.svg)
 
-> **SYNTHETIC DATA.** Every member and event in this case study is fictional and generated for portfolio practice. It is not Calibrate data, patient data, or evidence about any real care program.
+> All 720 members and 1,453 events are fictional. The snapshot date is September 30, 2026.
 
 ## Executive brief
 
 **Decision question:** Can an operations team see whether newly enrolled members receive timely contact and complete early program touchpoints, while accounting for follow-up time and data quality?
 
-This case study demonstrates a recurring scorecard for a fictional digital care program. It tracks monthly enrollments, first coach contact, a day-30 check-in, and observed day-60 activity. The last two measures are operational touchpoints, not clinical outcomes or proof of member health improvement.
+Employer had the lower first-week contact rate (58.4% versus 62.6%). Direct had the larger outreach queue, with 191 missed contacts versus 87. I would review staffing against the Direct workload and check employer referral handoffs for delays.
 
 The scorecard separates Direct and Employer enrollment channels and uses cohort-maturity cutoffs, so members who have not had time to reach a milestone are not treated as missed. All rates are illustrative because the source data is synthetic. The appropriate action with real data would be to validate definitions with operations and clinical partners, then investigate a persistent gap before changing a workflow.
 

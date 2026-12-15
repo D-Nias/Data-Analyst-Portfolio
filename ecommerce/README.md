@@ -1,6 +1,6 @@
 # E-commerce purchase behavior
 
-[Portfolio update history](../PROJECT_UPDATES.md)
+[Open the Power BI report](../power-bi/ecommerce/Ecommerce-Purchase-Behavior.pbix) · [Report guide](../power-bi/README.md)
 
 ![Purchase-rate comparisons by visitor type and product-page browsing depth](chart.svg)
 

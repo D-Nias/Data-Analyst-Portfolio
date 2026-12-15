@@ -6,9 +6,9 @@ These practice projects demonstrate decision support, not realized business impa
 
 **Audience:** Care operations manager. **Decision:** Investigate first-contact workflow before allocating outreach capacity.
 
-- The fictional Employer cohort has 87 of 209 eligible members without timely first contact; Direct has 191 of 511. The lower Employer rate does not establish a real operational problem.
+- The fictional Employer cohort has 87 of 209 eligible members without timely first contact; Direct has 191 of 511. Direct accounts for 68.7% of missed contacts. Review Direct when planning outreach capacity and Employer when investigating the lower rate.
 - In a live program, reconcile enrollment timestamps and contact event completeness, then segment by team, enrollment week and workload.
-- If the pattern persists, pilot a first-week outreach queue with an assigned owner and monitor contact completion, contact attempts per member and staff workload. Compare comparable mature cohorts; agree on a target before the pilot.
+- If the pattern persists, pilot a first-week outreach queue with an assigned owner and monitor contact completion, contact attempts per member and staff workload. Set a target before the pilot and compare groups with the same follow-up window.
 - Do not combine milestone rates into a funnel: each has a different denominator. Do not infer clinical outcomes.
 
 [Dashboard](healthcare/dashboard-preview.svg) · [Data definitions](../healthcare-ops/data_dictionary.md) · [SQL](../healthcare-ops/queries.sql)
